@@ -14,7 +14,7 @@ interface CodeSnippetProps {
 
 export function CodeSnippet({ code, language }: CodeSnippetProps) {
   const { toast } = useToast();
-  const LanguageIcon = languages.find(l => l.value === language)?.icon || (() => null);
+  const langDetails = languages.find(l => l.value === language);
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(code);
@@ -25,38 +25,39 @@ export function CodeSnippet({ code, language }: CodeSnippetProps) {
   };
 
   return (
-    <div className="relative group rounded-lg border bg-gray-900 text-gray-50 dark:bg-gray-900/80 font-code">
-      <div className="flex items-center justify-between px-4 py-2 border-b border-gray-700">
-        <div className="flex items-center gap-2 text-sm text-gray-400">
-          <LanguageIcon className="h-5 w-5" />
-          <span>{languages.find(l => l.value === language)?.name || language}</span>
+    <div className="relative group rounded-lg border bg-card shadow-sm">
+      <div className="flex items-center justify-between px-4 py-2 border-b">
+        <div className="flex items-center gap-3 text-sm text-muted-foreground">
+          {langDetails?.icon && <langDetails.icon className="h-5 w-5" />}
+          <span>{langDetails?.name || language}</span>
         </div>
         <Button
           variant="ghost"
           size="icon"
-          className="text-gray-400 hover:bg-gray-700 hover:text-white opacity-50 group-hover:opacity-100 transition-opacity"
+          className="text-muted-foreground hover:bg-accent hover:text-foreground opacity-0 group-hover:opacity-100 transition-opacity"
           onClick={copyToClipboard}
         >
           <ClipboardCopy className="h-4 w-4" />
         </Button>
       </div>
-      <SyntaxHighlighter
-        language={language}
-        style={vscDarkPlus}
-        customStyle={{
-          margin: 0,
-          padding: "1rem",
-          background: "transparent",
-          borderRadius: "0 0 0.5rem 0.5rem",
-          whiteSpace: "pre-wrap",
-          wordBreak: "break-all",
-        }}
-        codeTagProps={{
-            className: "text-sm",
-        }}
-      >
-        {String(code).trim()}
-      </SyntaxHighlighter>
+      <div className="p-4 bg-[#1e1e1e] rounded-b-lg overflow-x-auto">
+        <SyntaxHighlighter
+          language={language}
+          style={vscDarkPlus}
+          customStyle={{
+            margin: 0,
+            padding: "0",
+            background: "transparent",
+            whiteSpace: "pre-wrap",
+            wordBreak: "break-all",
+          }}
+          codeTagProps={{
+              className: "font-code text-sm",
+          }}
+        >
+          {String(code).trim()}
+        </SyntaxHighlighter>
+      </div>
     </div>
   );
 }

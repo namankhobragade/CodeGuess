@@ -15,24 +15,19 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { languages } from '@/lib/languages';
-import { Code, HelpCircle, Layers, ShieldCheck, Star, Trophy } from 'lucide-react';
+import { Code, HelpCircle, Layers, ShieldCheck, Star, Trophy, ArrowRight } from 'lucide-react';
 import { useAuth } from '@/contexts/AuthContext';
 import { UserNav } from '@/components/auth/UserNav';
+import { cn } from '@/lib/utils';
 
 const FeatureCard = ({ icon, title, description }: { icon: React.ElementType, title: string, description: string }) => {
   const Icon = icon;
   return (
-    <Card className="bg-secondary/30">
-      <CardHeader className="flex flex-row items-center gap-4">
-        <Icon className="h-10 w-10 text-primary" />
-        <div>
-          <CardTitle className="text-xl">{title}</CardTitle>
-        </div>
-      </CardHeader>
-      <CardContent>
-        <p className="text-muted-foreground">{description}</p>
-      </CardContent>
-    </Card>
+    <div className="bg-card p-6 rounded-lg border">
+      <Icon className="h-10 w-10 text-primary mb-4" />
+      <h3 className="text-xl font-bold mb-2">{title}</h3>
+      <p className="text-muted-foreground">{description}</p>
+    </div>
   );
 };
 
@@ -45,67 +40,39 @@ export default function Home() {
   const allLanguages = languages.sort((a, b) => a.name.localeCompare(b.name));
 
   return (
-    <div className="container mx-auto p-4 sm:p-6 md:p-8">
-      <section className="text-center py-16 sm:py-20">
-        <h1 className="text-5xl sm:text-7xl font-bold font-headline tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-primary to-primary/60">
-          CodeGuess
-        </h1>
-        <p className="text-muted-foreground text-xl mt-4 max-w-3xl mx-auto">
-          Test your coding knowledge against AI-generated challenges. Can you predict the output and climb the leaderboard?
-        </p>
-      </section>
+    <div className="flex flex-col min-h-screen">
+      <main className="flex-1">
+        <section className="container mx-auto text-center py-20 sm:py-32">
+          <h1 className="text-5xl sm:text-7xl font-extrabold font-headline tracking-tight bg-clip-text text-transparent bg-gradient-to-br from-primary to-foreground/80">
+            CodeGuess
+          </h1>
+          <p className="text-muted-foreground text-lg sm:text-xl mt-6 max-w-3xl mx-auto">
+            Test your coding intuition against AI-generated challenges. Can you predict the output and master the code?
+          </p>
+        </section>
 
-      <section id="how-it-works" className="py-16 sm:py-20">
-        <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold">How It Works</h2>
-            <p className="text-muted-foreground mt-2">A simple and fun way to sharpen your skills.</p>
-        </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            <FeatureCard 
-                icon={Layers}
-                title="1. Select Your Challenge"
-                description="Choose your favorite programming language and a difficulty level that suits you, from Easy to Hard."
-            />
-            <FeatureCard 
-                icon={Code}
-                title="2. Get a Code Snippet"
-                description="Our AI will generate a unique code snippet for you to analyze. What will it do?"
-            />
-            <FeatureCard 
-                icon={HelpCircle}
-                title="3. Answer the Question"
-                description="Predict the output or behavior of the code. Questions range from multiple-choice to free-text."
-            />
-            <FeatureCard 
-                icon={Trophy}
-                title="4. Score & Compete"
-                description="Earn points for correct answers and race against the clock. See how you stack up on the leaderboard!"
-            />
-        </div>
-      </section>
-
-      <section id="start-game" className="py-16 sm:py-20">
-         <Card className="w-full max-w-3xl mx-auto shadow-xl border-t-4 border-primary">
+        <section id="start-game" className="container mx-auto pb-20 sm:pb-32">
+         <Card className="w-full max-w-4xl mx-auto shadow-lg border-t-4 border-primary/50">
             <CardHeader className="text-center">
-              <CardTitle className="text-2xl sm:text-3xl font-semibold">Start a New Game</CardTitle>
-              <CardDescription>Ready to prove your skills? Configure your game below.</CardDescription>
+              <CardTitle className="text-2xl sm:text-3xl font-bold">Start a New Challenge</CardTitle>
+              <CardDescription>Ready to prove your skills? Configure your challenge below.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-8 p-6 sm:p-8">
-              <div className="grid md:grid-cols-2 gap-8">
-                <div className="space-y-4">
-                  <h2 className="flex items-center gap-2 text-lg font-medium">
-                    <Code className="h-5 w-5 text-primary" />
-                    1. Choose your Language
+              <div className="grid md:grid-cols-2 gap-8 items-start">
+                <div className="space-y-3">
+                  <h2 className="flex items-center gap-2 text-lg font-semibold">
+                    <Code className="h-6 w-6 text-primary" />
+                    <span>1. Choose your Language</span>
                   </h2>
                   <Select onValueChange={setSelectedLanguage} value={selectedLanguage}>
-                      <SelectTrigger className="w-full text-base">
+                      <SelectTrigger className="w-full text-base py-6">
                         <SelectValue placeholder="Select a language..." />
                       </SelectTrigger>
                       <SelectContent>
                         {allLanguages.map((lang) => (
                           <SelectItem key={lang.value} value={lang.value}>
-                            <div className="flex items-center">
-                              <lang.icon className="h-5 w-5 mr-3" />
+                            <div className="flex items-center gap-3">
+                              <lang.icon className="h-5 w-5" />
                               {lang.name}
                             </div>
                           </SelectItem>
@@ -114,16 +81,16 @@ export default function Home() {
                     </Select>
                 </div>
 
-                <div className="space-y-4">
-                  <h2 className="flex items-center gap-2 text-lg font-medium">
-                    <Layers className="h-5 w-5 text-primary" />
-                    2. Select Difficulty
+                <div className="space-y-3">
+                  <h2 className="flex items-center gap-2 text-lg font-semibold">
+                    <Layers className="h-6 w-6 text-primary" />
+                    <span>2. Select Difficulty</span>
                   </h2>
                   <Tabs value={difficulty} onValueChange={setDifficulty} className="w-full">
-                    <TabsList className="grid w-full grid-cols-3">
-                      <TabsTrigger value="Easy">Easy</TabsTrigger>
-                      <TabsTrigger value="Medium">Medium</TabsTrigger>
-                      <TabsTrigger value="Hard">Hard</TabsTrigger>
+                    <TabsList className="grid w-full grid-cols-3 h-auto py-2">
+                      <TabsTrigger value="Easy" className="py-2 text-base">Easy</TabsTrigger>
+                      <TabsTrigger value="Medium" className="py-2 text-base">Medium</TabsTrigger>
+                      <TabsTrigger value="Hard" className="py-2 text-base">Hard</TabsTrigger>
                     </TabsList>
                   </Tabs>
                 </div>
@@ -134,17 +101,18 @@ export default function Home() {
                     <Link href={`/play?lang=${selectedLanguage}&difficulty=${difficulty}`} passHref>
                       <Button
                         size="lg"
-                        className="w-full font-bold text-lg"
+                        className="w-full font-bold text-lg py-7"
                         disabled={!selectedLanguage}
                       >
-                        Start Game
+                        Start Challenge
+                        <ArrowRight className="ml-2 h-5 w-5" />
                       </Button>
                     </Link>
                   ) : (
-                    <div className="text-center p-4 rounded-lg bg-secondary/50 border border-dashed">
-                      <div className="flex justify-center items-center gap-2 text-muted-foreground mb-4">
-                        <ShieldCheck className="h-5 w-5" />
-                        <p>Please log in to start a game and save your score.</p>
+                    <div className="text-center p-6 rounded-lg bg-secondary border border-dashed">
+                      <div className="flex justify-center items-center gap-3 text-muted-foreground mb-4">
+                        <ShieldCheck className="h-6 w-6" />
+                        <p className="text-lg">Please log in to start a challenge and save your score.</p>
                       </div>
                       <UserNav />
                     </div>
@@ -152,31 +120,69 @@ export default function Home() {
               </div>
             </CardContent>
           </Card>
-      </section>
+        </section>
+        
+        <section id="how-it-works" className="bg-card border-y">
+          <div className="container mx-auto py-20 sm:py-32">
+            <div className="text-center mb-16">
+                <h2 className="text-4xl sm:text-5xl font-extrabold">How It Works</h2>
+                <p className="text-muted-foreground mt-4 text-lg">A simple and fun way to sharpen your coding skills.</p>
+            </div>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <FeatureCard 
+                    icon={Layers}
+                    title="1. Select Challenge"
+                    description="Choose your favorite programming language and a difficulty level that suits you, from Easy to Hard."
+                />
+                <FeatureCard 
+                    icon={Code}
+                    title="2. Analyze Code"
+                    description="Our AI generates a unique code snippet for you to analyze. What will it do? The clock is ticking!"
+                />
+                <FeatureCard 
+                    icon={HelpCircle}
+                    title="3. Answer Question"
+                    description="Predict the output or behavior of the code. Questions range from multiple-choice to free-text."
+                />
+                <FeatureCard 
+                    icon={Trophy}
+                    title="4. Score & Compete"
+                    description="Earn points for correct answers and race against the clock. See how you stack up on the leaderboard!"
+                />
+            </div>
+          </div>
+        </section>
 
-       <section id="features" className="py-16 sm:py-20">
-        <div className="text-center mb-12">
-            <h2 className="text-3xl sm:text-4xl font-bold">What You'll Get</h2>
-            <p className="text-muted-foreground mt-2">More than just a game, it's a learning tool.</p>
+       <section id="features" className="container mx-auto py-20 sm:py-32">
+        <div className="text-center mb-16">
+            <h2 className="text-4xl sm:text-5xl font-extrabold">What You'll Get</h2>
+            <p className="text-muted-foreground mt-4 text-lg">More than just a game—it's a powerful learning tool.</p>
         </div>
-        <div className="grid md:grid-cols-3 gap-8 text-center">
-            <div className="flex flex-col items-center">
-                <Star className="h-12 w-12 text-yellow-500 mb-4"/>
-                <h3 className="text-xl font-semibold">Sharpen Your Skills</h3>
-                <p className="text-muted-foreground mt-2">Quickly identify patterns and logic in unfamiliar code, a crucial skill for any developer.</p>
+        <div className="grid md:grid-cols-3 gap-8 text-center max-w-6xl mx-auto">
+            <div className="flex flex-col items-center p-6">
+                <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 text-primary mb-6">
+                    <Star className="h-10 w-10"/>
+                </div>
+                <h3 className="text-2xl font-bold">Sharpen Your Skills</h3>
+                <p className="text-muted-foreground mt-2 max-w-xs">Quickly identify patterns and logic in unfamiliar code, a crucial skill for any developer.</p>
             </div>
-             <div className="flex flex-col items-center">
-                <Layers className="h-12 w-12 text-blue-500 mb-4"/>
-                <h3 className="text-xl font-semibold">Learn New Languages</h3>
-                <p className="text-muted-foreground mt-2">Expose yourself to the syntax and quirks of various programming languages in a low-pressure environment.</p>
+             <div className="flex flex-col items-center p-6">
+                <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 text-primary mb-6">
+                    <Layers className="h-10 w-10"/>
+                </div>
+                <h3 className="text-2xl font-bold">Learn New Languages</h3>
+                <p className="text-muted-foreground mt-2 max-w-xs">Expose yourself to the syntax and quirks of various programming languages in a low-pressure environment.</p>
             </div>
-             <div className="flex flex-col items-center">
-                <Trophy className="h-12 w-12 text-green-500 mb-4"/>
-                <h3 className="text-xl font-semibold">Compete with Friends</h3>
-                <p className="text-muted-foreground mt-2">Track your scores, climb the global and friends leaderboards, and earn bragging rights.</p>
+             <div className="flex flex-col items-center p-6">
+                <div className="flex items-center justify-center h-20 w-20 rounded-full bg-primary/10 text-primary mb-6">
+                    <Trophy className="h-10 w-10"/>
+                </div>
+                <h3 className="text-2xl font-bold">Compete with Friends</h3>
+                <p className="text-muted-foreground mt-2 max-w-xs">Track your scores, climb the global and friends leaderboards, and earn bragging rights.</p>
             </div>
         </div>
       </section>
+      </main>
     </div>
   );
 }

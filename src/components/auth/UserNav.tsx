@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { GoogleIcon } from "../icons/GoogleIcon";
-import { LogOut, User as UserIcon } from "lucide-react";
+import { LogOut, User as UserIcon, LayoutDashboard, Trophy } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { useAuth } from "@/contexts/AuthContext";
 import type { User } from "@/contexts/AuthContext";
@@ -33,7 +33,7 @@ export function UserNav() {
 
   if (!user) {
     return (
-      <Button onClick={handleLogin}>
+      <Button onClick={handleLogin} size="lg">
         <GoogleIcon className="mr-2 h-4 w-4" />
         Login with Google
       </Button>
@@ -44,7 +44,7 @@ export function UserNav() {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="ghost" className="relative h-10 w-10 rounded-full">
-          <Avatar className="h-10 w-10">
+          <Avatar className="h-10 w-10 border-2 border-primary/50">
             <AvatarImage src={user.avatar} alt="User Avatar" data-ai-hint="avatar person"/>
             <AvatarFallback>{user.name.slice(0, 2).toUpperCase()}</AvatarFallback>
           </Avatar>
@@ -69,7 +69,7 @@ export function UserNav() {
           </Link>
           <Link href="/leaderboard" passHref>
              <DropdownMenuItem>
-                <UserIcon className="mr-2 h-4 w-4" />
+                <Trophy className="mr-2 h-4 w-4" />
                 <span>Leaderboard</span>
             </DropdownMenuItem>
           </Link>
