@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -16,7 +17,6 @@ import { GoogleIcon } from "../icons/GoogleIcon";
 import { LogOut, User as UserIcon, LayoutDashboard, Trophy } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { useAuth } from "@/contexts/AuthContext";
-import type { User } from "@/contexts/AuthContext";
 
 export function UserNav() {
   const { user, login, logout } = useAuth();
@@ -61,6 +61,12 @@ export function UserNav() {
         </DropdownMenuLabel>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
+          <Link href="/dashboard" passHref>
+             <DropdownMenuItem>
+                <LayoutDashboard className="mr-2 h-4 w-4" />
+                <span>Dashboard</span>
+            </DropdownMenuItem>
+          </Link>
           <Link href="/profile" passHref>
              <DropdownMenuItem>
                 <UserIcon className="mr-2 h-4 w-4" />
