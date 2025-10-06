@@ -13,7 +13,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { GoogleIcon } from "../icons/GoogleIcon";
-import { LayoutDashboard, LogOut, User as UserIcon } from "lucide-react";
+import { LogOut, User as UserIcon } from "lucide-react";
 import placeholderImages from "@/lib/placeholder-images.json";
 import { useAuth } from "@/contexts/AuthContext";
 import type { User } from "@/contexts/AuthContext";
@@ -69,7 +69,7 @@ export function UserNav() {
           </Link>
           <Link href="/leaderboard" passHref>
              <DropdownMenuItem>
-                <LayoutDashboard className="mr-2 h-4 w-4" />
+                <UserIcon className="mr-2 h-4 w-4" />
                 <span>Leaderboard</span>
             </DropdownMenuItem>
           </Link>
