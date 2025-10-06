@@ -1,10 +1,11 @@
 "use client";
 
-import { cn } from "@/lib/utils";
 import { languages } from "@/lib/languages";
 import { ClipboardCopy } from "lucide-react";
 import { Button } from "./ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter';
+import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism';
 
 interface CodeSnippetProps {
   code: string;
@@ -39,11 +40,22 @@ export function CodeSnippet({ code, language }: CodeSnippetProps) {
           <ClipboardCopy className="h-4 w-4" />
         </Button>
       </div>
-      <pre className="p-4 overflow-x-auto">
-        <code className={cn("font-code text-sm", `language-${language}`)}>
-          {code}
-        </code>
-      </pre>
+      <SyntaxHighlighter
+        language={language}
+        style={vscDarkPlus}
+        customStyle={{
+          margin: 0,
+          padding: "1rem",
+          background: "transparent",
+          borderRadius: "0 0 0.5rem 0.5rem",
+          fontFamily: "var(--font-code)",
+        }}
+        codeTagProps={{
+            className: "text-sm font-code",
+        }}
+      >
+        {code}
+      </SyntaxHighlighter>
     </div>
   );
 }
