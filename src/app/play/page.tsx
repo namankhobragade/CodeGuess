@@ -24,6 +24,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { languages } from "@/lib/languages";
+import { cn } from "@/lib/utils";
 
 type GameState = "loading" | "playing" | "answered" | "gameOver";
 type QuestionType = "Multiple-choice" | "Free-text";
@@ -219,12 +220,26 @@ export default function PlayPage() {
             <h2 className="text-xl font-semibold mb-4">{currentQuestion.question}</h2>
             {currentQuestion.questionType === "Multiple-choice" ? (
               <RadioGroup value={userAnswer} onValueChange={setUserAnswer} disabled={gameState !== "playing"}>
-                {currentQuestion.options?.map((option, index) => (
-                  <div key={index} className="flex items-center space-x-2">
-                    <RadioGroupItem value={option} id={`option-${index}`} />
-                    <Label htmlFor={`option-${index}`} className="text-base cursor-pointer">{option}</Label>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    {currentQuestion.options?.map((option, index) => {
+                      const isLong = option.length > 40;
+                      return (
+                        <Label
+                          key={index}
+                          htmlFor={`option-${index}`}
+                          className={cn(
+                            "flex items-center space-x-3 rounded-lg border p-4 transition-colors cursor-pointer hover:bg-accent",
+                            "has-[:checked]:bg-primary/10 has-[:checked]:border-primary has-[:checked]:ring-2 has-[:checked]:ring-primary/50",
+                            isLong && "sm:col-span-2",
+                            gameState !== 'playing' && "cursor-not-allowed opacity-70"
+                          )}
+                        >
+                          <RadioGroupItem value={option} id={`option-${index}`} className="shrink-0" />
+                          <span className="text-base font-normal">{option}</span>
+                        </Label>
+                      );
+                    })}
                   </div>
-                ))}
               </RadioGroup>
             ) : (
               <Textarea
