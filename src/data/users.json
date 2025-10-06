@@ -1,0 +1,14 @@
+{
+  "alex_doe": {
+    "name": "Alex Doe",
+    "avatar": "https://picsum.photos/seed/1/100/100",
+    "totalScore": 9850,
+    "gamesPlayed": 124,
+    "rank": 1,
+    "achievements": [
+      { "icon": "Star", "text": "5-Day Streak" },
+      { "icon": "Zap", "text": "JS Master" },
+      { "icon": "Target", "text": "Perfect Round" }
+    ]
+  }
+}

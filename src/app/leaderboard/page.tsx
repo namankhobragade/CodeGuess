@@ -16,26 +16,7 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Medal, Trophy } from "lucide-react"
-
-const MOCK_LEADERBOARD = [
-  { rank: 1, name: "Alex", score: 9850, avatar: "https://picsum.photos/seed/101/40/40" },
-  { rank: 2, name: "Maria", score: 9500, avatar: "https://picsum.photos/seed/102/40/40" },
-  { rank: 3, name: "GuestUser123", score: 9200, avatar: "https://picsum.photos/seed/103/40/40" },
-  { rank: 4, name: "Sam", score: 8800, avatar: "https://picsum.photos/seed/104/40/40" },
-  { rank: 5, name: "Jordan", score: 8550, avatar: "https://picsum.photos/seed/105/40/40" },
-  { rank: 6, name: "Casey", score: 8100, avatar: "https://picsum.photos/seed/106/40/40" },
-  { rank: 7, name: "Taylor", score: 7800, avatar: "https://picsum.photos/seed/107/40/40" },
-  { rank: 8, name: "Jamie", score: 7500, avatar: "https://picsum.photos/seed/108/40/40" },
-  { rank: 9, name: "Pat", score: 7200, avatar: "https://picsum.photos/seed/109/40/40" },
-  { rank: 10, name: "Chris", score: 6900, avatar: "https://picsum.photos/seed/110/40/40" },
-]
-
-const MOCK_FRIENDS_LEADERBOARD = [
-    { rank: 1, name: "Sam", score: 8800, avatar: "https://picsum.photos/seed/104/40/40" },
-    { rank: 2, name: "You", score: 8550, avatar: "https://picsum.photos/seed/1/40/40" },
-    { rank: 3, name: "Jamie", score: 7500, avatar: "https://picsum.photos/seed/108/40/40" },
-    { rank: 4, name: "Pat", score: 7200, avatar: "https://picsum.photos/seed/109/40/40" },
-]
+import leaderboardData from "@/data/leaderboard.json";
 
 const getRankIcon = (rank: number) => {
     if (rank === 1) return <Trophy className="h-5 w-5 text-yellow-500" />
@@ -44,7 +25,7 @@ const getRankIcon = (rank: number) => {
     return <span className="text-muted-foreground font-medium">{rank}</span>
 }
 
-const LeaderboardTable = ({data, highlightUser}: {data: typeof MOCK_LEADERBOARD, highlightUser?: string}) => (
+const LeaderboardTable = ({data, highlightUser}: {data: typeof leaderboardData.global, highlightUser?: string}) => (
     <Table>
     <TableHeader>
       <TableRow>
@@ -94,10 +75,10 @@ export default function LeaderboardPage() {
               <TabsTrigger value="friends">Friends</TabsTrigger>
             </TabsList>
             <TabsContent value="global">
-                <LeaderboardTable data={MOCK_LEADERBOARD} />
+                <LeaderboardTable data={leaderboardData.global} />
             </TabsContent>
             <TabsContent value="friends">
-                <LeaderboardTable data={MOCK_FRIENDS_LEADERBOARD} highlightUser="You" />
+                <LeaderboardTable data={leaderboardData.friends} highlightUser="You" />
             </TabsContent>
           </Tabs>
         </CardContent>

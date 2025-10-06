@@ -1,0 +1,20 @@
+{
+  "global": [
+    { "rank": 1, "name": "Alex", "score": 9850, "avatar": "https://picsum.photos/seed/101/40/40" },
+    { "rank": 2, "name": "Maria", "score": 9500, "avatar": "https://picsum.photos/seed/102/40/40" },
+    { "rank": 3, "name": "GuestUser123", "score": 9200, "avatar": "https://picsum.photos/seed/103/40/40" },
+    { "rank": 4, "name": "Sam", "score": 8800, "avatar": "https://picsum.photos/seed/104/40/40" },
+    { "rank": 5, "name": "Jordan", "score": 8550, "avatar": "https://picsum.photos/seed/105/40/40" },
+    { "rank": 6, "name": "Casey", "score": 8100, "avatar": "https://picsum.photos/seed/106/40/40" },
+    { "rank": 7, "name": "Taylor", "score": 7800, "avatar": "https://picsum.photos/seed/107/40/40" },
+    { "rank": 8, "name": "Jamie", "score": 7500, "avatar": "https://picsum.photos/seed/108/40/40" },
+    { "rank": 9, "name": "Pat", "score": 7200, "avatar": "https://picsum.photos/seed/109/40/40" },
+    { "rank": 10, "name": "Chris", "score": 6900, "avatar": "https://picsum.photos/seed/110/40/40" }
+  ],
+  "friends": [
+    { "rank": 1, "name": "Sam", "score": 8800, "avatar": "https://picsum.photos/seed/104/40/40" },
+    { "rank": 2, "name": "You", "score": 8550, "avatar": "https://picsum.photos/seed/1/40/40" },
+    { "rank": 3, "name": "Jamie", "score": 7500, "avatar": "https://picsum.photos/seed/108/40/40" },
+    { "rank": 4, "name": "Pat", "score": 7200, "avatar": "https://picsum.photos/seed/109/40/40" }
+  ]
+}
